@@ -1,0 +1,11 @@
+# Tuned ByteTrack config for fast, small, partially-occluded vehicles
+# (motorcycles, partial trucks). Reduces ID drops and speeds up new track init
+# so simultaneous crossings register reliably.
+
+tracker_type: bytetrack
+track_high_thresh: 0.20    # detection confidence to start the strong-association pass (default 0.25)
+track_low_thresh: 0.05     # keep low-conf detections in second pass (default 0.10)
+new_track_thresh: 0.15     # confidence needed to start a new track — lower = IDs assigned faster (default 0.25)
+track_buffer: 60           # frames a lost track stays alive — longer = survives brief occlusion (default 30)
+match_thresh: 0.85         # IoU match threshold — slightly relaxed (default 0.80)
+fuse_score: True
